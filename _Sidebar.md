@@ -3,7 +3,7 @@
 - [🏠 Home](Home)
 - [🧱 Code Structures](_Code_Strucures)
 - [⚙️ Setup](Setup)
-## 💬 Kommentare
+# 💬 Kommentare
 - [Allgemeine Kommentare](Kommentare)
 - [Code-Kommentare](Code-Comments)
 - [📚 Schnittstellen](Schnittstellen)
