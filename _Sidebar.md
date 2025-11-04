@@ -1,9 +1,10 @@
+
 ## 📘 Übersicht
 - [🏠 Home](Home)
 - [🧱 Code Structures](_Code_Strucures)
 - [⚙️ Setup](Setup)
 - [📚 Schnittstellen](Schnittstellen)
-> -[Patrice_Sp](Patrice115_Sp)
-> -[Yatheesh_SP](yatsu619_Sp)
-> -[Johannes_SP](johannes-wk_Sp)
+>*  -[Patrice_Sp](Patrice115_Sp)
+* > -[Yatheesh_SP](yatsu619_Sp)
+* > -[Johannes_SP](johannes-wk_Sp)
 - [🧩 Dokumentation](Documentation)
