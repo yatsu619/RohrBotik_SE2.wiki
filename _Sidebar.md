@@ -12,4 +12,4 @@
 - [Allgemeine Kommentare](Kommentare)
 - [Code-Kommentare](Code-Comments)
 ## Code-Tipps
-- [👁️‍🗨️📷 openCV Tipp's und Codeschnippsel] (OpenCV_Funktionen)
+- [👁️‍🗨️📷 openCV Tipp's und Codeschnippsel](OpenCV_Funktionen)
