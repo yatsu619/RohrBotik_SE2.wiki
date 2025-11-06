@@ -1,6 +1,6 @@
 * 1.  Issues pid regler 
 * 2.  Klasse mit regelkreis und eingabe Größe distanze zum Mittelpunkt und Abfrgae ob Ziel schon erreicht ist Fahrbefel als Rückgabe 
-* 3.  Issues open cv --> mit messgröße rückführen 
+* 3.  Issues open cv --> mit messgröße rückführen 👍
 * 4.  (#) 23 doppeltes Issues /OpenCV_geregelte_Zielstandorterkennung über Schild/
 * 5.  (#) 'event getrickert' auf server ebene 
 * 6.  Action handler 2 Zustäne Fahren im rohr und Drehen zum Rohr (state Maschine)
