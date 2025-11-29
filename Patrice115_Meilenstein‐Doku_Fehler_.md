@@ -21,3 +21,4 @@
 **Leasons_Learnd:**
 * Zum Erstellen eines Packages in unserem Fall ist für eine Launch-Datei immer eine amend_python benötigt.
 * Die gesamte Strukur wäre schöner, wenn geradae für unser Kleines Projekt eher weniger ROS2 PKG erstellt werden. Beispielsweise, könnte man den rotate- und den move-server zusammen als unterordner in ein ROS2-PKG packen. 
+* Variablen-Benennung sollte über das Ganze Projekt für jeden eindeutig ausfallen, um evtuelle Verwechslungen und missverständnisse auszuschließen. 
