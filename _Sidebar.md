@@ -1,6 +1,6 @@
 
 ## 📘 Übersicht
-- [🏠 Home](Gliederung der Doku)
+- [🏠 Home](Gliederung_der_Doku)
 - [🧱 Code Structures](_Code_Strucures)
 - [⚙️ Setup](Setup)
 - [📚 Schnittstellen](Schnittstellen)
