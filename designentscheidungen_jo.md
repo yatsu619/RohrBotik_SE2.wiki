@@ -1,0 +1,8 @@
+Designentscheidungs-Begründung: Rotate.logic.py
+
+Die Klasse RotateCL500 kapselt die Rotationslogik des Roboters in einer eigenen statischen Hilfsklasse. So bleibt die Steuerung klar von der Bilderkennung getrennt, was Wartung und Wiederverwendung erleichtert.
+Eine feste Winkelgeschwindigkeit von 0.2 rad/s sorgt für gleichmäßiges, vorhersehbares Drehverhalten, ausreichend genau für die Kamera-basierte Auswertung. Die Winkeltoleranz von 0.01 rad verhindert unnötiges Nachregeln und ermöglicht effiziente Rotationen.
+
+Die Methode rotate_to_pipe realisiert eine 180-Grad-Drehung, um nach einer Fahrt schnell in die Gegenrichtung zu blicken, da dort das vermutete Rohr lag und der Gedanke nahe lag, auf diese Weise Zeit zu sparen. Sie wurde eingeführt, bevor die Kamera kontinuierlich Bilder lieferte; die Idee war, nach jeder Drehung ein Bild zu machen, weiterzudrehen usw. Sobald sich diese Logik bewährt hatte, wurde die Methode beibehalten, auch nachdem die Kamera konstant Bilder lieferte, da sie zuverlässig funktionierte.
+
+Für die aktive Rohrsuche zu Beginn wurde in rotate_more eine Rotation um 79 Grad implementiert. Der Winkel ist bewusst als Primzahl gewählt, damit sich die Blickrichtungen bei wiederholten Aufrufen nicht periodisch wiederholen. So werden unterschiedliche Sichtbereiche abgedeckt, alle Quadranten schnell erreicht und eine zuverlässige Rohrerkennung mit der Kamera sichergestellt. Die ursprüngliche Idee war, nach jeder Drehung ein Bild aufzunehmen und dann weiterzudrehen; aus zeittechnischen Gründen wurde diese Logik beibehalten, selbst nachdem die Kamera kontinuierlich Bilder lieferte. Sie gewährleistet zudem, dass nach der 180-Grad-Drehung in rotate_to_pipe bei Bedarf weitergedreht wird.
