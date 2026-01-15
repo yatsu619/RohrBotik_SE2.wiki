@@ -21,5 +21,3 @@
 - [Allgemeine Kommentare](Kommentare)
 - [Code-Kommentare](Code-Comments)
 - [ Dokumentation](Documentation)
-## Code-Tipps
-- [👁️‍🗨️📷 openCV Tipp's und Codeschnippsel](OpenCV_Funktionen)
