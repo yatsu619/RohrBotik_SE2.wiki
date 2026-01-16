@@ -3,9 +3,9 @@
 \section{Designentscheidung & Funktionalität - Kamera und Orientierungslogicn - "datagates"}
 
 Aufgrund der Gegebenheiten war die beste Option für das Erkennen des aktuellen Roboterstandorts, das Verwenden von ArUco Markern. Dafür wurde die im Bot verbaute Py-Cam V1.3 verwendet.
-Die Grundlegenden Herrausforderungen, bestehend aus dem Ausrichten richtung Rohr, geregeltem Fahren durch das Rohr sowie erkennen und ggf. folgen eines vorrausfahrenden Bots lassen sich mit zwei unteschiedlichen ArUco Markern umsetzen.
+Die Grundlegenden Herrausforderungen, bestehend aus dem Ausrichten richtung Rohr, geregeltem gerade aus Fahren durch das Rohr sowie erkennen und ggf. folgen eines vorrausfahrenden Bots lassen sich mit zwei unteschiedlichen ArUco Markern umsetzen.
 
-Die Bildverbreitung, Bildanalyse sowie Datenweitergabe soll lose gekoppelt vom ROS2 Bereich arbeiten.  
+Die Bildverbreitung, Bildanalyse sowie Datenweitergabe soll lose gekoppelt vom Steuer-Bereich arbeiten.  
 
 \subsection{cam_data_pub_Node}
 Aufgrund dessen, dass zu Beginn des Projekts noch nicht feststand, ob das Hauptprogramm auf einem Flaskserver oder direkt auf dem Bot laufen soll, wurde eine eigene Node zum Abrufen der Kameradaten erstellt. Zudem existiert so die Möglichkeit das Bild auch andererweitig im Neztwerk zu empfangen, statt es einfach direkt in der Verarbeitungsnode abzurufen.
@@ -34,16 +34,26 @@ Um aus dieser Linearen abweichung nun einen Winkel zu berechnen, teilen wir das 
 
 Für die Berechnung der relevanten Funktionen gibt es von OpenCv eine eingene Funktion. Dies gibt nach Kalibrierung die gewünschten werte simpel nach Funktionsaufruf aus. Für unser Projekt habe ich mich allerdings aus zwei Gründen gegen diese Variante entschieden. 
 Zum einen benötigt diese Funktion eine deutlich Aufwendigere Kalibrierung mit einem ArUco-Schachbrett. Zum anderen rechnet diese Funktion im 3-Dimensionalen Koordinatensystem. Da wir uns allerdings im Projekt ausschließlich im 2-Dimensionalen Raum bewegen, wäre das größerer Aufwand ohne Nutzen. 
-Die Kalibrierung der Händischen Variante bezieht sich auf die Brennweite der Kamera. Hier wurde einfach die Formel umgestellt auf: "brennweite = (marker_pixel_größe_aufsensor * distanz_cm) / echte_marker_größe_m". 
+Ein uns fehlender Wert für die Berechnung der Distanz, war die Brennweite. Für diese mussten wir zuerst Kalibrieren. Da wir nicht die ArUco Funktion hierfür nutzen, habe wir die Berechnung händisch vorgenommen. 
+Hier wurde einfach die Formel umgestellt auf: "brennweite = (marker_pixel_größe_aufsensor * distanz_cm) / echte_marker_größe_m". 
+Der Bot wurde gerade richtung senkrecht zu ihm stehenden ArUco Marker in genau einem Meter entfernung aufgestellt. Daraufhin wurden cam_pub_Node und cam_subpub_Node mit Visionprozessor gestartet und ein Bild mit dem Marker ausgewertet. Für den Brennwert wurde hier vorläufig ein bekannter schätzwert aus dem Internet von anderen Nutzern der Kamera zwischen 400 und 600 genommen. Da wir allerdings nur die vom Brennwert unabhänige Marker_Pixelgröße benötigten, haben wir auch nur diese per Terminal ausgeben lassen. 
 
 \section{Designentscheidung & Funktionalität - Einstellung der Distanz - "distance_pub"}
 
 Um die Distanz zum Vorrausfahrenden Bot einstellen zu können, wurde eine weitere Node "distance_pub" erstellt. Die Node startet mit einem defaultwert von 0.5 Metern abstand und published diesen kontinuierlich. Wird nun mit dem Befehl "ros2 param set /distance_publisher poti 0.8" der Wert geändert, wird erst überprüft, ob der Wert im gültigen Bereich liegt und dann als neuer Wert kontinuierlich gepublished.
 Liegt der Wert außerhalb des erlaubten Bereichs, wird er auf den Höchsten oder Minimalsten Wert gestuft. Somit kann das Programm weiterlaufen ohne einen gefährlichen Wert anzunehmen. 
-Auch wenn ein einfacher Subscriber im Handler-server ausreichend wäre, sprechen die Positiven Punkte einer eigenen Node für den Mehraufwand. Zum einen beahlten wir so eine Modularität bei, zum anderen lässt sich so einfacher Testen. 
+Auch wenn ein einfacher Subscriber im Handler-server ausreichend wäre, sprechen die Positiven Punkte einer eigenen Node für den Mehraufwand. Zum einen beahlten wir so eine Modularität als Zentrales Steuerelement bei, zum anderen lässt sich so einfacher testen. Auch spätere Erweiterungen sind so simpler zu erreichen.
+
+\section{Designentscheidung & Funktionalität - Einstellung der Distanz - "distance_pub"}
+
+Während beim Launch des System die Möglichkeit besteht, eine Startgeschwindigkeit mit anzugeben, bleibt die restliche Logik gleich wie bei der distance_pub. 
 
 \section{Designentscheidung & Funktionalität - Custom Messages - "cam_msgs"}
 
 Um alle relevanten Informationen der gefundenen Marker nicht einzeln publishen zu müssen, haben wir eine Custom-Message für das Verteilen zu den Actionservern angelegt. Die Msg enthält die 4 folgende Informationen: "bool marker_found, float32 marker_distanz, float32 marker_winkel, int32 marker_id". 
 in großer Vorteil an der Custom-Message ist, dass sie sowohl atomar ist als auch für alle Infors einen identischen Zeitstempel mit sich bringt. 
 
+\setction{Designentscheidung % Funktionaltiät - Persöhnliche Änderungen und Lessons Learnd}
+
+- Benennungen würde ich jetzt im Nachhinnein alle nocheinmal neu interpretierun und auf den letztentlich verwendeten Zweck anpassen.
+- Mehrere Nodes würden raus gekürtzt und die Funktionalitäten auf die Actionserver sinvoll verteilt.
