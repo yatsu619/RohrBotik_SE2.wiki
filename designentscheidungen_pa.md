@@ -13,7 +13,7 @@ Die "cam_data_pub_Node" greift via OpenCV die Bilder der Py-Cam V1.3 an der Fron
 24 mal pro Sekunde wird dann ein Bild über das Topic "pycam_tb3" ins Netzwerk gepublished.
 
 \subsection{cam_subpub_Node}
-Die zentrale Verarbeitungseinheit der Kamera-Logic ist die "cam-subpub_Node". Sie Subscribt das Topic "pycam_tb3" für das Graubild. 
+Die zentrale Verwaltungseinheit der Kamera-Logic ist die "cam-subpub_Node". Sie Subscribt das Topic "pycam_tb3" für das Graubild. 
 Bei jedem eingehenden Bild wird die Funktion "frame_callback" aufgerufen. 
 Das Bild wird zuerst wieder in OpenCV-Format umgeandelt. Zudem wird geloggt, wenn kein Bild angekommen ist. Die Analyse und Verarbeitungslogic wird in einer Instanz der geerbten Klasse "VisionProcessor" durchgeführt. 
 Der VisionProcessor behinhaltet die Funktion "find_ArUco", die das Bild empfängt, nach ArUco Markern durchsucht und ein True zurück gibt, sobald mindest nur ein Marker gefunden wurde.
